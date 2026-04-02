@@ -17,7 +17,7 @@ class AuthController {
       res.cookie("refreshToken", (result as any).tokens.refreshToken, {
         httpOnly: true, // JS cannot read this
         secure: process.env.NODE_ENV === "production", // HTTPS only in production
-        sameSite: "strict", // CSRF protection
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax", // Fix cross-origin cookie issue in production
         maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
         path: "/",
       });
@@ -47,7 +47,7 @@ class AuthController {
     res.clearCookie('refreshToken', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       path: '/',
     });
 
@@ -156,7 +156,7 @@ class AuthController {
     res.cookie('refreshToken', result.tokens.refreshToken, {
       httpOnly: true, // JS không đọc được
       secure: process.env.NODE_ENV === 'production', // HTTPS only khi production
-      sameSite: 'strict', // Chống CSRF
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // Fix cross-origin cookie
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       path: '/',
     });
