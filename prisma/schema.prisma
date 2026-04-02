@@ -9,7 +9,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -1193,7 +1193,7 @@ model OvertimeEntry {
 // QR Code for Attendance Check-in
 model AttendanceQRCode {
   id           Int       @id @default(autoincrement())
-  qrCode       String    @map("qr_code") @db.LongText
+  qrCode       String    @map("qr_code") @db.Text
   sessionToken String    @unique @map("session_token") @db.VarChar(500)
   startDate    DateTime  @map("start_date") @db.Date
   endDate      DateTime  @map("end_date") @db.Date
@@ -1698,7 +1698,7 @@ model News {
   title           String      @db.VarChar(255)
   slug            String      @unique @db.VarChar(255)
   excerpt         String?     @db.Text
-  content         String      @db.LongText
+  content         String      @db.Text
   contentType     ContentType @default(article) @map("content_type")
   featuredImage   String?     @map("featured_image") @db.VarChar(255)
   videoFile       String?     @map("video_file") @db.VarChar(500)
@@ -1760,7 +1760,7 @@ model GeneralSetting {
   address   String   @db.VarChar(255)
   taxCode   String   @map("tax_code") @db.VarChar(50)
   website   String   @db.VarChar(255)
-  banks     String?  @db.LongText // Store as JSON string array of bank accounts
+  banks     String?  @db.Text // Store as JSON string array of bank accounts
   updatedBy Int?     @map("updated_by")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
