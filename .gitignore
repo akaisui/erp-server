@@ -45,7 +45,7 @@ Thumbs.db
 .DS_Store
 
 # Prisma
-prisma/migrations/
+# prisma/migrations/
 
 # Temporary files
 temp/
